@@ -19,3 +19,18 @@ env/
 .vscode/
 .idea/
 *.swp
+*.swo
+
+# Personal notes
+LOCAL_NOTES.md
+
+# Generated training artifacts
+meta_trainer_model.json
+meta_trainer_data/
+*_results.json
+
+# Runtime output written at the repo root.
+# Packaged sample batches live in src/self_healing_trainer/data/samples/.
+/data/
+/checkpoints/
+/training_output/
