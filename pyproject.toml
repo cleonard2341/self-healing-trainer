@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-healing-trainer"
+version = "1.0.2"
+description = "Meta-learning framework that supervises model training and automatically intervenes on problems"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "brody4321"}
+]
+keywords = [
+    "machine-learning",
+    "deep-learning",
+    "training",
+    "meta-learning",
+    "pytorch",
+    "huggingface",
+    "overfitting",
+    "self-healing"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=1.9.0"]
+transformers = ["transformers>=4.20.0", "torch>=1.9.0"]
+dashboard = ["rich>=12.0.0"]
+all = [
+    "torch>=1.9.0",
+    "transformers>=4.20.0",
+    "rich>=12.0.0"
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/cleonard2341/self-healing-trainer"
+Documentation = "https://github.com/cleonard2341/self-healing-trainer#readme"
+Repository = "https://github.com/cleonard2341/self-healing-trainer"
+
+[project.scripts]
+meta-trainer = "self_healing_trainer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+self_healing_trainer = ["data/samples/*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
